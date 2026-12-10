@@ -87,8 +87,10 @@
   .card .btn { margin-top:0; width:100%; animation:none; }
 
   /* 結局 */
-  .wall { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; width:min(100%,900px); margin-top:26px; }
-  .wall .card { width:auto; animation:fadeIn .8s ease both; }
+  .wall { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; width:min(100%,760px); margin-top:26px; }
+  .wall .card { width:auto; padding:18px 14px; animation:fadeIn .8s ease both; }
+  .wall .card .from { font-size:.8rem; }
+  .wall .card .msg { margin:10px 0 0; font-size:clamp(.9rem,3.6vw,1.1rem); line-height:1.7; min-height:3em; }
   #s-final { padding-top:72px; }
   .sign { margin-top:28px; font-size:1.1rem; color:var(--gold); }
 
