@@ -94,6 +94,15 @@
   #s-final { padding-top:72px; }
   .sign { margin-top:28px; font-size:1.1rem; color:var(--gold); }
 
+  /* 彩蛋：黑貓握手 */
+  .scare { display:none; margin-top:34px; }
+  .scare.show { display:block; animation:jump .5s cubic-bezier(.2,1.6,.4,1) both; }
+  .scare img { display:block; width:min(86vw,420px); border-radius:18px; box-shadow:0 0 50px rgba(255,107,157,.6);
+               animation:wiggle .35s ease-in-out .5s infinite alternate; transform-origin:50% 90%; }
+  .scare p { margin-top:14px; font-size:1.3rem; font-weight:800; color:var(--gold); }
+  @keyframes jump { from{ transform:scale(.05) rotate(-20deg); opacity:0 } to{ transform:none; opacity:1 } }
+  @keyframes wiggle { from{ transform:rotate(-4deg) scale(1) } to{ transform:rotate(4deg) scale(1.05) } }
+
   .mute { position:fixed; top:14px; right:14px; z-index:60; background:rgba(255,255,255,.12); border:none; color:#fff;
           width:42px; height:42px; border-radius:50%; font-size:1.2rem; cursor:pointer; display:none; }
   @media (prefers-reduced-motion:reduce) { *{ animation-duration:.01s !important; animation-iteration-count:1 !important; } }
@@ -138,6 +147,10 @@
   <h2 class="title" style="font-size:clamp(1.8rem,8vw,3rem)">生日快樂，David！</h2>
   <div class="wall" id="wall"></div>
   <p class="sign" id="sign"></p>
+  <div class="scare" id="scare">
+    <img src="cat.gif" onerror="this.onerror=null;this.src='cat.jpg'" alt="黑貓握手">
+    <p>David，來握個手吧 🤝</p>
+  </div>
   <button class="btn ghost" id="replayBtn">↻ 再看一次</button>
 </section>
 
@@ -338,6 +351,11 @@ function startFinal() {
   $('sign').textContent = CONFIG.signature;
   burst(300); setTimeout(() => burst(200), 600);
   playSong();
+  setTimeout(() => {
+    $('scare').classList.add('show');
+    $('scare').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    audio && tone(110, audio.currentTime, 0.6, 'sawtooth', 0.35);
+  }, CONFIG.messages.length * 250 + 4000);
 }
 $('replayBtn').onclick = () => location.reload();
 </script>
