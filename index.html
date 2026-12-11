@@ -146,7 +146,7 @@
   <div class="wall" id="wall"></div>
   <p class="sign" id="sign"></p>
   <div class="scare" id="scare">
-    <img src="cat.gif" alt="黑貓握手">
+    <img src="assets/cat.gif" alt="黑貓握手">
     <p>David，來握個手吧 🤝</p>
   </div>
   <button class="btn ghost" id="replayBtn">↻ 再看一次</button>
@@ -246,7 +246,7 @@ setTimeout(() => { $('startBtn').style.cssText = 'animation:fadeIn 1s ease forwa
 
 $('startBtn').onclick = () => {
   audio = new (window.AudioContext || window.webkitAudioContext)();
-  new Image().src = 'cat.gif'; // 2MB 動圖先預載，彩蛋出現時才不會卡
+  new Image().src = 'assets/cat.gif'; // 2MB 動圖先預載，彩蛋出現時才不會卡
   $('mute').style.display = 'block';
   show('s-count');
   let n = 3;
