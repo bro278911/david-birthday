@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy Birthday David 🎂</title>
+<title>Happy Birthday 曹智凱 David 🎂</title>
 <style>
   :root { --bg:#120a24; --gold:#ffd166; --pink:#ff6b9d; --cyan:#4cc9f0; --text:#fdf6ff; }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
@@ -97,7 +97,7 @@
   /* 彩蛋：黑貓握手 */
   .scare { display:none; margin-top:34px; }
   .scare.show { display:block; animation:jump .5s cubic-bezier(.2,1.6,.4,1) both; }
-  .scare img { display:block; width:min(86vw,420px); border-radius:18px; box-shadow:0 0 50px rgba(255,107,157,.6);
+  .scare img { display:block; width:min(80vw,420px); aspect-ratio:207/374; object-fit:cover; border-radius:18px; box-shadow:0 0 50px rgba(255,107,157,.6);
                animation:wiggle .35s ease-in-out .5s infinite alternate; transform-origin:50% 90%; }
   .scare p { margin-top:14px; font-size:1.3rem; font-weight:800; color:var(--gold); }
   @keyframes jump { from{ transform:scale(.05) rotate(-20deg); opacity:0 } to{ transform:none; opacity:1 } }
@@ -148,7 +148,7 @@
   <div class="wall" id="wall"></div>
   <p class="sign" id="sign"></p>
   <div class="scare" id="scare">
-    <img src="cat.gif" onerror="this.onerror=null;this.src='cat.jpg'" alt="黑貓握手">
+    <img src="cat.jpg" alt="黑貓握手">
     <p>David，來握個手吧 🤝</p>
   </div>
   <button class="btn ghost" id="replayBtn">↻ 再看一次</button>
@@ -167,7 +167,7 @@
    messages：每位同事一筆。text 留空會顯示「祝福收集中…」。
    換行直接打 \n。 */
 const CONFIG = {
-  name: 'David Tsao',
+  name: '曹智凱 David Tsao',
   signature: '— 全組同事 敬上 🎉',
   messages: [
     { from: '同事 1', text: '' },
@@ -354,7 +354,7 @@ function startFinal() {
   setTimeout(() => {
     $('scare').classList.add('show');
     $('scare').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    audio && tone(110, audio.currentTime, 0.6, 'sawtooth', 0.35);
+    tone(110, audio.currentTime, 0.6, 'sawtooth', 0.35);
   }, CONFIG.messages.length * 250 + 4000);
 }
 $('replayBtn').onclick = () => location.reload();
